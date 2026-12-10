@@ -24,6 +24,30 @@
           "value": "论文对两条模等差数列给出完整分类。对三条数列，猜想 1 同时预测哪些长度三元组能够实现，以及各组长度能在有限多个还是无限多个模数下实现。这两层分类分别约束循环距离的分布。"
         }
       },
+      "review": {
+        "boundary_cases": "Positivity excludes modulus zero and Nodup excludes short periods. Equal lengths and equal APs across slots are permitted. Antipodal distances remain single unordered-pair contributions.",
+        "correspondence": {
+          "conclusion": "wishpool_target_prop states the positive conjecture as a conjunction. Its first conjunct forbids an off-list realization, its second requires each named infinite case, and its third requires nonempty finite N for each named sporadic case.",
+          "correspondence": "Represent residues by naturals below n and translate each AP independently to zero. List counts preserve the source distance multiset and Set predicates express the exact modulus frequencies.",
+          "definitions": "Use the cyclic norm and distance from §1, then pool all internal unordered pairs of the three indexed progressions. Each appearing distance contributes one multiplicity, and the multiplicities run consecutively from one with no repetition.",
+          "hypotheses": "The common-divisor normalization in §2.3 and the minimum-length convention of Theorem 2 apply to the sorted triple. Lean enforces positive modulus, joint gcd one and exact progression cardinalities.",
+          "reviewer": "site-review-1ZFXFeTmpcTQjpTK13Ng_KnpI8TP2SHqXGrGi7Z0c9A",
+          "scope": "The target is the normalized journal conjecture. The pinned refutation uses the additional thesis length bound in its own hypothesis and supplies a counterexample satisfying that bound.",
+          "source_statement": "The operative source is Dukes and Gaede, INTEGERS 23 (2023), A25, §5, p. 14, Conjecture 1. The frozen manuscript separates the iff into exhaustion of the lists, infinity for two triples, and nonempty finite occurrence for thirteen."
+        },
+        "dependencies": "The frozen Target.lean imports Mathlib and defines all problem-specific objects locally. The reference revision of TrureTuring is used by the separate Solution.lean only.",
+        "domains": "Quantify positive natural moduli and ordered natural lengths at least three. Generators represent arbitrary residue classes. Each realization uses three indexed APs with genuine cardinalities.",
+        "evidence": {
+          "audit_sha256": "a08887821db5c0f11dc80520f54705b580bfce655a00bed9e552e9f1c0419687",
+          "owner_pull_request": 1,
+          "proposal_sha256": "cd83e08ae246963b1dd130f3e3444a37136ad3808e48b8ddc17f44e761331e89"
+        },
+        "nonvacuity": "The source provides geometric constructions for both infinite triples. The pinned counterexample lies inside the stated domain, and nonemptiness is explicit for every sporadic entry.",
+        "preparer": "site-publication-4f35d9885c9df9a4fab477afe428b5f48b265d35",
+        "reviewer": "site-review-1ZFXFeTmpcTQjpTK13Ng_KnpI8TP2SHqXGrGi7Z0c9A",
+        "source_sha256": "8f65c27298f1a623e98dd5a7f5dc83019f4d40c3be54c0da3e920fc62c938da8",
+        "target_digest": "bb52d365c2da0a19dbcd9803ee16da0d2e78c5cd6626bc390bbbfd26cf1f7d17"
+      },
       "source": {
         "authors": [
           "Peter J. Dukes",
@@ -35,7 +59,7 @@
         "revision": "4f35d9885c9df9a4fab477afe428b5f48b265d35",
         "sha256": "8f65c27298f1a623e98dd5a7f5dc83019f4d40c3be54c0da3e920fc62c938da8"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "bb52d365c2da0a19dbcd9803ee16da0d2e78c5cd6626bc390bbbfd26cf1f7d17"
     }
   }
