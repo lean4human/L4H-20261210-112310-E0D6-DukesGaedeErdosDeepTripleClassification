@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The formula yields zero at d = 0 and yields the unique antipodal distance at d = n/2 for even n.",
+      "clause": "cyclic-distance",
+      "conclusion": "The resulting distance equals the minimum of the two reduced opposite residues used in §1, p. 2.",
+      "definitions": "The residue of x − y is (x + n − y) mod n on these representatives, so min d (n − d) gives the cyclic distance.",
+      "dependencies": "The distance uses natural subtraction, remainder and minimum from the imported Mathlib environment.",
+      "hypotheses": "Admissibility supplies positive n, and the progression lists contain residues in [0,n). Since y < n, the natural subtraction does not truncate.",
+      "nonvacuity": "Every admitted progression has at least three distinct residues, so its actual pair distances are positive and the distance formula is used.",
+      "quantifiers": "For every positive modulus and any two group elements, use the unique natural representatives below that modulus.",
+      "scope_and_credit": "Cyclic distance is the convention of Dukes and Gaede in §1, p. 2 of the journal article.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Short periods that repeat a residue within any list violate Nodup. Equal sets in different slots still contribute independent pair lists.",
+      "clause": "progression-cardinality",
+      "conclusion": "The representation yields exactly the internal distance data of the source APs. Conversely its lists give source APs by taking each offset to be zero.",
+      "definitions": "The source AP is a translate of multiples of its generator. Independent translations cancel in every internal difference, so the lists can start at zero.",
+      "dependencies": "List.range and List.map enumerate the bases. The distinct-point guard and translation invariance justify dropping offsets.",
+      "hypotheses": "The three Nodup conditions in edTripleAdmissible enforce the claimed cardinalities because each list has exactly its prescribed number of positions.",
+      "nonvacuity": "The two geometric displays on journal p. 14 supply length triples of the prescribed type and explicitly include repeated APs in one case.",
+      "quantifiers": "For each of the three slots, the list enumerates the progression indices from zero through its length minus one.",
+      "scope_and_credit": "The AP definition is on p. 2. The second geometric construction on p. 14 confirms that constituent sets may coincide.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Length three and equal lengths are admitted. Zero modulus is excluded, and individual generators may share a factor with the modulus.",
+      "clause": "primitive-sorted-domain",
+      "conclusion": "Only primitive, sorted triples of genuine sets can contribute admissible moduli. Replacing a generator by a congruent integer preserves the common gcd.",
+      "definitions": "The iterated natural gcd expresses the single common gcd of the modulus and all three generators, as specified in the manuscript assumptions.",
+      "dependencies": "Nat.gcd, arithmetic comparisons and reduction modulo positive n encode the domain without using a separately imported conjecture.",
+      "hypotheses": "Positive n and decreasing lengths through k₃ ≥ 3 are enforced. Theorem 2 and §2.3 give the normalized AP-family convention applied to triples.",
+      "nonvacuity": "The source constructions on p. 14 use a generator one, so the joint gcd permits examples at arbitrarily large positive moduli.",
+      "quantifiers": "The target ranges over natural moduli, lengths and representatives of the three generators. Every modular generator has such a representative.",
+      "scope_and_credit": "The journal convention extends the common-divisor normalization in §§1 and 2.3. The upper bound from Gaede’s thesis is extra to this target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The bare Boolean would accept an empty list. Admissibility has three Nodup lists of length at least three, so a distance occurs and m ≥ 1 follows.",
+      "clause": "pooled-erdos-depth",
+      "conclusion": "The test requires each count 1 through ms.length once. These counts use every entry of ms, giving exactly the manuscript interval.",
+      "definitions": "Concatenation is multiset union of the three internal distance lists. Dedup followed by count gives one full multiplicity per occurring distance.",
+      "dependencies": "Only the local progression, distance, recursion, deduplication and list count definitions supply the Boolean test.",
+      "hypotheses": "Nodup makes pairs of distinct positions pairs of distinct residues. The three separate lists preserve repeated-family contributions.",
+      "nonvacuity": "The second geometric family on p. 14 explicitly uses two equal APs. Its combined distance data exercises separate counting of repeated slots.",
+      "quantifiers": "For each slot the list recursion pairs each position with every later position exactly once. The depth test ranges over all counts from one to the number of distinct distances.",
+      "scope_and_credit": "The pooling and depth definitions come from §1, pp. 2–3. The manuscript’s m corresponds to the paper’s k minus one.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero modulus, lengths below three and out-of-order lengths produce no membership. Equal consecutive lengths remain allowed.",
+      "clause": "realizable-moduli",
+      "conclusion": "The set records which moduli admit at least one family. Multiple families at one modulus contribute one element to the set.",
+      "definitions": "Membership in the Lean set is existence of the manuscript’s family. Offsets can be removed independently by translation invariance.",
+      "dependencies": "Set membership and the local edTripleAdmissible predicate determine this set without external classification results.",
+      "hypotheses": "Every witness satisfies positivity, sorted lengths at least three, common gcd one, all three cardinalities and pooled depth.",
+      "nonvacuity": "The source constructions give actual positive moduli in the two named cases, while the definition allows empty sets for excluded length triples.",
+      "quantifiers": "For every fixed ordered length triple and candidate n, three generators are existentially quantified, with witnesses allowed to depend on n.",
+      "scope_and_credit": "The notation N packages the existence and modulus-frequency language in journal Conjecture 1 on p. 14.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Triples outside the sorted domain have no admissible witnesses, and the listed equal-length triples remain in the applicable domain.",
+      "clause": "exhaustiveness",
+      "conclusion": "Every witness forces list membership. Taking the contrapositive gives emptiness of N outside the lists, and the emptiness statement conversely excludes every such witness.",
+      "definitions": "The concatenated lists contain exactly the two infinite and thirteen sporadic triples printed in Conjecture 1.",
+      "dependencies": "The conjunct depends on the local family condition and list membership. The pinned theorem is used only in the separate proof submission.",
+      "hypotheses": "Admissibility is the full normalized journal family condition. The implication has no thesis upper bound on the longest length.",
+      "nonvacuity": "The condition has genuine families in scope. The fixed TrureTuring theorem supplies a family of lengths (12,6,5) outside the lists.",
+      "quantifiers": "The first conjunct ranges over all natural moduli, all three generators and all three lengths, and conditions its conclusion on admissibility.",
+      "scope_and_credit": "Exhaustiveness belongs to Dukes and Gaede’s p. 14 conjecture. The pinned TrureTuring result refutes the whole conjunction through this clause.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first displayed family works for n ≥ 16 as the archive notes. At n = 15 distance nine folds to six, which leaves infinitude intact.",
+      "clause": "infinite-moduli",
+      "conclusion": "The proposition is infinity of N for each listed triple. The source’s constructions establish this frequency without a minimal threshold requirement.",
+      "definitions": "edTripleInfinite is exactly the two-entry list (4,4,3) and (6,3,3). Set.Infinite measures the set of distinct moduli.",
+      "dependencies": "The formulation uses Set.Infinite and edTripleModuli. The observations about constructions are provenance for this source clause.",
+      "hypotheses": "The list membership condition selects the two cases. Each modulus must still have an admissible family with its own generator witnesses.",
+      "nonvacuity": "Both displayed families have a generator one and apply at arbitrarily large moduli, so the frequency claim is substantive.",
+      "quantifiers": "Each of the two length triples independently has infinitely many positive moduli admitting a family.",
+      "scope_and_credit": "Dukes and Gaede provide both geometric constructions immediately after Conjecture 1 on p. 14.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty set fails this clause despite being finite. One admissible modulus would satisfy both requirements if it were the only member.",
+      "clause": "sporadic-moduli",
+      "conclusion": "Nonempty preserves the existence asserted by the if-and-only-if, and Finite preserves the qualifier for each of the thirteen cases.",
+      "definitions": "edTripleSporadic contains exactly the thirteen triples in the journal display. Both predicates apply to the same set edTripleModuli.",
+      "dependencies": "Set.Nonempty, Set.Finite and the local realization set express the two obligations without a specified modulus cutoff.",
+      "hypotheses": "The antecedent is membership in the sporadic list. All witnesses in the corresponding set obey the same primitive AP-family conventions.",
+      "nonvacuity": "The antecedent is inhabited by thirteen distinct triples. The paper motivates the list by a search of small parameters and leaves finiteness unproved.",
+      "quantifiers": "For each of the thirteen listed triples individually, at least one positive modulus exists and the set of all such moduli is finite.",
+      "scope_and_credit": "The finite clause is part of journal Conjecture 1 on p. 14. The pinned refutation addresses exhaustiveness and leaves these thirteen frequency claims undetermined.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "cd83e08ae246963b1dd130f3e3444a37136ad3808e48b8ddc17f44e761331e89",
+  "repository": "lean4human/L4H-20261210-112310-E0D6-DukesGaedeErdosDeepTripleClassification",
+  "reviewer_operation": "site-review-1ZFXFeTmpcTQjpTK13Ng_KnpI8TP2SHqXGrGi7Z0c9A",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The eight rows account for the source definitions, the common-gcd and minimum-length conventions, and the full journal Conjecture 1. The if-and-only-if gives both exclusion of all off-list triples and existence for each listed triple. The qualifiers are preserved as an infinite set of moduli for each of the two geometric triples and a nonempty finite set for each of the thirteen sporadic triples. The separate research directions on journal pp. 10 and 14–16 have their own locators.",
+  "source_digest": "8f65c27298f1a623e98dd5a7f5dc83019f4d40c3be54c0da3e920fc62c938da8",
+  "target_id": "proposition"
+}
