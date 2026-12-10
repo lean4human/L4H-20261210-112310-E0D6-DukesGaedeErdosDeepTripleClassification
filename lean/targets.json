@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-112310-E0D6-DukesGaedeErdosDeepTripleClassification",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a positive integer $n$, write $\\mathbb Z_n=\\mathbb Z/n\\mathbb Z$. For $u\\in\\mathbb Z_n$, let $|u|_n=\\min(r,n-r)$, where $r$ is the representative of $u$ in $\\{0,\\ldots,n-1\\}$. The cyclic distance between $x$ and $y$ is $|x-y|_n$.\n\nFor lengths $k_1\\ge k_2\\ge k_3\\ge3$, take three modular arithmetic progressions $A_i=a_i+\\operatorname{AP}_n(g_i,k_i)$, where $\\operatorname{AP}_n(g,k)=\\{0,g,\\ldots,(k-1)g\\}$ and $|A_i|=k_i$. Assume $\\gcd(n,g_1,g_2,g_3)=1$. Pool the cyclic distances of all unordered pairs of distinct points within each $A_i$, counting each progression's contribution separately, even when two progressions coincide. The family is **Erdős-deep** if, for some $m\\ge1$, these distances have multiplicities $1,2,\\ldots,m$, with each multiplicity attained by exactly one distance.\n\nFor each length triple, let $N(k_1,k_2,k_3)$ be the set of positive moduli $n$ for which such an Erdős-deep family exists. Is the following classification true?\n\n- For $(k_1,k_2,k_3)\\in\\{(4,4,3),(6,3,3)\\}$, the set $N(k_1,k_2,k_3)$ is infinite.\n- For the following thirteen triples, $N(k_1,k_2,k_3)$ is nonempty and finite:\n  $$\n  \\begin{gathered}\n  (6,5,3),\\ (6,6,4),\\ (6,6,6),\\ (7,7,3),\\ (9,4,3),\\\\\n  (8,7,4),\\ (8,8,5),\\ (10,6,4),\\ (12,4,4),\\\\\n  (13,5,3),\\ (13,7,4),\\ (16,5,4),\\ (21,6,4).\n  \\end{gathered}\n  $$\n- For every other triple of lengths, $N(k_1,k_2,k_3)$ is empty.",
+          "title": "Dukes–Gaede Erdős-Deep Triple Classification Conjecture",
+          "value": "For two modular progressions, the paper obtains a complete classification. With three progressions, Conjecture 1 proposes both a list of realizable length triples and a finite-or-infinite split for their moduli. These are separate constraints on the distribution of cyclic distances."
+        },
+        "zh": {
+          "statement": "设 $n$ 为正整数，记 $\\mathbb Z_n=\\mathbb Z/n\\mathbb Z$。对 $u\\in\\mathbb Z_n$，记 $|u|_n=\\min(r,n-r)$，其中 $r$ 是 $u$ 在 $\\{0,\\ldots,n-1\\}$ 中的代表元。两点 $x,y$ 的循环距离为 $|x-y|_n$。\n\n给定长度 $k_1\\ge k_2\\ge k_3\\ge3$，取三条模等差数列 $A_i=a_i+\\operatorname{AP}_n(g_i,k_i)$，其中 $\\operatorname{AP}_n(g,k)=\\{0,g,\\ldots,(k-1)g\\}$，且 $|A_i|=k_i$、$\\gcd(n,g_1,g_2,g_3)=1$。对每条数列中的不同点组成的无序对求循环距离，再合并所得的距离多重集。即使两条数列重合，也分别计入各自贡献的点对。如果出现的距离的重数恰为 $1,2,\\ldots,m$（某个 $m\\ge1$），且每个重数恰由一种距离取得，就称这个族为 **Erdős 深**。\n\n对每组长度，记 $N(k_1,k_2,k_3)$ 为存在上述 Erdős 深族的正整数模数 $n$ 的集合。下列分类是否成立？\n\n- 当 $(k_1,k_2,k_3)\\in\\{(4,4,3),(6,3,3)\\}$ 时，$N(k_1,k_2,k_3)$ 是无限集。\n- 对下列十三组长度，$N(k_1,k_2,k_3)$ 是非空有限集。\n  $$\n  \\begin{gathered}\n  (6,5,3),\\ (6,6,4),\\ (6,6,6),\\ (7,7,3),\\ (9,4,3),\\\\\n  (8,7,4),\\ (8,8,5),\\ (10,6,4),\\ (12,4,4),\\\\\n  (13,5,3),\\ (13,7,4),\\ (16,5,4),\\ (21,6,4).\n  \\end{gathered}\n  $$\n- 其余长度三元组的 $N(k_1,k_2,k_3)$ 均为空集。",
+          "title": "Dukes–Gaede 的 Erdős 深三等差数列分类猜想",
+          "value": "论文对两条模等差数列给出完整分类。对三条数列，猜想 1 同时预测哪些长度三元组能够实现，以及各组长度能在有限多个还是无限多个模数下实现。这两层分类分别约束循环距离的分布。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Peter J. Dukes",
+          "Tao Gaede"
+        ],
+        "locator": "§5, p. 14, Conjecture 1, all three clauses. Cyclic distance and families are defined in §1, pp. 2–3. Theorem 2 on p. 3 and the common-divisor reduction in §2.3, pp. 6–7, give the length and primitivity conventions.",
+        "path": "README.md",
+        "prior_credit": "Peter J. Dukes and Tao Gaede give explicit infinite families for the two infinite cases in §5. At the pinned TrureTuring revision, ErdosDeepTripleClassificationRefutation.result refutes exhaustiveness even with the extra upper bound of Gaede’s thesis Conjecture 4.5. Its witness has lengths (12,6,5) in modulus 27.",
+        "revision": "4f35d9885c9df9a4fab477afe428b5f48b265d35",
+        "sha256": "8f65c27298f1a623e98dd5a7f5dc83019f4d40c3be54c0da3e920fc62c938da8"
+      },
+      "state": "preparing",
+      "target_digest": "bb52d365c2da0a19dbcd9803ee16da0d2e78c5cd6626bc390bbbfd26cf1f7d17"
+    }
+  }
 }
